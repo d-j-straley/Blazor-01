@@ -1,6 +1,6 @@
 ﻿@using Blazor_01.Models
 
-<EditForm Model="server" FormName="ServerComponentForm" OnSubmit="ChangeServerStatus">
+<EditForm Enhance="true" Model="server" FormName="ServerComponentForm" OnSubmit="ChangeServerStatus">
 
     <InputNumber @bind-Value="server.ServerID" hidden></InputNumber>
     <InputText @bind-Value="server.Name" hidden></InputText>
