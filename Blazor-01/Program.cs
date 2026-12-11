@@ -3,7 +3,9 @@ using Blazor_01.Components;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddRazorComponents();
+builder.Services
+    .AddRazorComponents()
+    .AddInteractiveServerComponents();
 
 // I could also add my own services here, for example, and use
 // builder.Services.AddSingleton<IMyService, MyServiceImplementation>();
@@ -24,7 +26,8 @@ app.UseHttpsRedirection();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
-app.MapRazorComponents<App>();
+app.MapRazorComponents<App>()
+    .AddInteractiveServerRenderMode();
 
 /* The following will start the web host and run as if it were the runtime, until shutdown */
 
