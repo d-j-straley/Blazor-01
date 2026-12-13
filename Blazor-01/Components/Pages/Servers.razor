@@ -1,5 +1,5 @@
 ﻿@page "/servers"
-@inject NavigationManager NavigationManager
+ @inject NavigationManager NavigationManager
 
 <h3>Servers</h3>
 <br />
@@ -25,8 +25,7 @@
  </div>
  <br />
 
-    <ServerComponent @rendermode="InteractiveServer"></ServerComponent>
-        
+<ServerComponent @rendermode="InteractiveServer"></ServerComponent>
 <ul>
     @foreach (var server in servers)
     {
