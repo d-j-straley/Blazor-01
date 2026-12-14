@@ -1,5 +1,6 @@
 ﻿@page "/servers"
  @inject NavigationManager NavigationManager
+ @rendermode InteractiveServer
 
 <h3>Servers</h3>
 <br />
@@ -15,7 +16,7 @@
                 <div class="card" style="width: 50%; margin: auto;">
                     <img src="@($"/images/{city}.png")" class="card-img-top" alt="@city" />
                     <div class="card-body p-2">
-                        <button type="button" class="btn btn-primary btn-sm">@city</button>
+                        <button type="button" class="btn btn-primary btn-sm" @onclick="@(() => {SelectCity(city);})">@city</button>
                     </div>
                 </div>
             </div>
@@ -23,6 +24,7 @@
         }
     </div>
  </div>
+ @selectedCity
  <br />
 
 <ServerComponent @rendermode="InteractiveServer"></ServerComponent>
@@ -54,6 +56,7 @@
     private List<Server> servers = ServersRepository.GetServers();
     //    private List<Server> servers = ServersRepository.GetServersByCity("Toronto");
     private List<string> cities = CitiesRepository.GetCities();
+    private string selectedCity = "Toronto";
 
     private void DeleteServer(int serverId)
     {
@@ -63,6 +66,12 @@
             //servers = ServersRepository.GetServers();
             NavigationManager.Refresh();
         }
+    }
+
+    private void SelectCity(string cityName)
+    {
+        this.selectedCity = cityName;
+        // servers = ServersRepository.GetServersByCity(cityName);
     }
         
 }

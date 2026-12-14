@@ -1,13 +1,15 @@
 ﻿@using Blazor_01.Models
 
-
-<div data-name="@server.Name"
-    data-status="Server is @(server.IsOnline?"online":"offline")" 
-    style="@($"color:{(server.IsOnline?"green":"red")}")">
-    @server.Name is in @server.City that is @(server.IsOnline ? "online" : "offline")
-    &nbsp; 
-    <button type="button" class="btn btn-primary" @onclick="ChangeStatus">Turn On/Off</button>
-</div>
+if(server != null)
+{
+    <div data-name="@server.Name"
+        data-status="Server is @(server.IsOnline?"online":"offline")" 
+        style="@($"color:{(server.IsOnline?"green":"red")}")">
+        @server.Name is in @server.City that is @(server.IsOnline ? "online" : "offline")
+        &nbsp; 
+        <button type="button" class="btn btn-primary" @onclick="ChangeStatus">Turn On/Off</button>
+    </div>
+}
 
 
 @code {
