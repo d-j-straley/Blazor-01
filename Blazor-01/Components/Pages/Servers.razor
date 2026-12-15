@@ -24,7 +24,7 @@
         }
     </div>
  </div>
- @selectedCity
+
  <br />
 
 <ServerComponent @rendermode="InteractiveServer"></ServerComponent>
@@ -53,10 +53,10 @@
 
 
 @code {
-    private List<Server> servers = ServersRepository.GetServers();
-    //    private List<Server> servers = ServersRepository.GetServersByCity("Toronto");
-    private List<string> cities = CitiesRepository.GetCities();
+    // private List<Server> servers = ServersRepository.GetServers();
     private string selectedCity = "Toronto";
+    private List<Server> servers = ServersRepository.GetServersByCity("Toronto");   
+    private List<string> cities = CitiesRepository.GetCities();
 
     private void DeleteServer(int serverId)
     {
@@ -71,7 +71,7 @@
     private void SelectCity(string cityName)
     {
         this.selectedCity = cityName;
-        // servers = ServersRepository.GetServersByCity(cityName);
+        this.servers = ServersRepository.GetServersByCity(this.selectedCity);
     }
         
 }

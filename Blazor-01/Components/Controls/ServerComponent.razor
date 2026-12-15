@@ -1,6 +1,6 @@
 ﻿@using Blazor_01.Models
 
-if(server != null)
+@if(server != null)
 {
     <div data-name="@server.Name"
         data-status="Server is @(server.IsOnline?"online":"offline")" 
