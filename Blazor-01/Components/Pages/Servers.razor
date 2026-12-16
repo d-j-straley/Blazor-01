@@ -13,21 +13,33 @@
         @foreach (var city in cities)
         {
             <div class="col">
-                <div class="card" style="width: 50%; margin: auto;">
-                    <img src="@($"/images/{city}.png")" class="card-img-top" alt="@city" />
-                    <div class="card-body p-2">
-                        <button type="button" class="btn btn-primary btn-sm" @onclick="@(() => {SelectCity(city);})">@city</button>
+@*                 <div class="card" style="width: 50%; margin: auto; border-color: white"> *@
+                @if (city == this.selectedCity)
+                {
+                    <div class="card" style="width: 50%; margin: auto; border-color: red;">
+                        <img src="@($"/images/{city}.png")" class="card-img-top" alt="@city" />
+                        <div class="card-body p-2">
+                            <button type="button" class="btn btn-primary btn-sm" @onclick="@(() => { SelectCity(city); })">@city</button>
+                        </div>
                     </div>
-                </div>
+                }
+                else
+                {
+                    <div class="card" style="width: 50%; margin: auto; border-color: white;">
+                        <img src="@($"/images/{city}.png")" class="card-img-top" alt="@city" />
+                        <div class="card-body p-2">
+                            <button type="button" class="btn btn-primary btn-sm" @onclick="@(() => {SelectCity(city);})">@city</button>
+                        </div>
+                    </div>
+                }
             </div>
-
         }
     </div>
  </div>
 
  <br />
 
-<ServerComponent @rendermode="InteractiveServer"></ServerComponent>
+@* <ServerComponent @rendermode="InteractiveServer"></ServerComponent> *@
 <ul>
     @foreach (var server in servers)
     {
@@ -54,9 +66,11 @@
 
 @code {
     // private List<Server> servers = ServersRepository.GetServers();
+    //private string selectedCity = "";
     private string selectedCity = "Toronto";
     private List<Server> servers = ServersRepository.GetServersByCity("Toronto");   
     private List<string> cities = CitiesRepository.GetCities();
+    //private string sCardStyle = "width: 50%; margin: auto; border-color: white";
 
     private void DeleteServer(int serverId)
     {
