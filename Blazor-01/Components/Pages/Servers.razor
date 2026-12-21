@@ -51,7 +51,7 @@
 <ul>
     @foreach (var server in servers)
     {
-        <li>
+        <li @key="server.ServerID">
             @server.Name in @server.City is 
             <span style="color:@(server.IsOnline ? "green" : "red")">
                 @(server.IsOnline ? "Online": "Offline")
@@ -60,9 +60,9 @@
             <a href="/servers/@server.ServerID" class="btn btn-link">Edit</a>   
             &nbsp;
             <EditForm Model="@server" 
-                FormName="@($"deleteForm_{server.ServerID}")"
-                OnValidSubmit="@(() => DeleteServer(server.ServerID))">
-                    <button type="submit" class="btn btn-link">Delete</button>
+                FormName="@($"form-server-{server.ServerID}")"
+                OnValidSubmit="@(() => {DeleteServer(server.ServerID);})">
+                    <button type="submit" class="btn btn-primary">Delete</button>
             </EditForm>
         </li>
     }
@@ -70,15 +70,20 @@
 <p>
     <a href="/servers/add" class="btn btn-primary">Add Server</a>   
 </p>
+<p>
+    <button class="btn btn-secondary" 
+    @onclick="@(()=>
+    {
+                this.servers.Insert(0, new Server() { ServerID = 0, Name = "New Server", City = "Toronto", IsOnline = false });
+    })">
+    Add Server 2</button>
+</p>
 
 
 @code {
-    // private List<Server> servers = ServersRepository.GetServers();
-    //private string selectedCity = "";
     private string selectedCity = "Toronto";
     private List<Server> servers = ServersRepository.GetServersByCity("Toronto");   
     private List<string> cities = CitiesRepository.GetCities();
-    //private string sCardStyle = "width: 50%; margin: auto; border-color: white";
 
     private string _serverFilter = "";  
     private string serverFilter { get=>this._serverFilter; 
