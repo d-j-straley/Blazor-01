@@ -73,12 +73,9 @@
 
 
 @code {
-    // private List<Server> servers = ServersRepository.GetServers();
-    //private string selectedCity = "";
     private string selectedCity = "Toronto";
     private List<Server> servers = ServersRepository.GetServersByCity("Toronto");   
     private List<string> cities = CitiesRepository.GetCities();
-    //private string sCardStyle = "width: 50%; margin: auto; border-color: white";
 
     private string _serverFilter = "";  
     private string serverFilter { get=>this._serverFilter; 
